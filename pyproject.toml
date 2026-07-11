@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fake-tweets-detection"
+version = "0.1.0"
+description = "A transparent TF-IDF baseline for classifying labelled tweet text."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["joblib>=1.3", "pandas>=2.0", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+fake-tweets = "fake_tweets_detection.cli:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
